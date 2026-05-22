@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuaraKita - Platform Civic Tech Mahasiswa UPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. MODERN STYLE GUIDE & GENERAL SETUP
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg-main: #030712;
+            --bg-card: #0b1329;
+            --bg-nav: #070d1e;
+            --accent-gold: #c5a059;
+            --text-white: #f8fafc;
+            --text-muted: #64748b;
+        }
+
+        body { 
+            background-color: var(--bg-main); 
+            color: var(--text-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 16:9 Presentation Frame Container */
+        .web-wrapper {
+            width: 1280px;
+            height: 720px;
+            background-color: #050b18;
+            border: 4px solid #1e293b;
+            border-radius: 16px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ==========================================================================
+           2. LEFT SIDE: SMARTPHONE UI SIMULATOR
+           ========================================================================== */
+        .phone-simulator {
+            width: 410px;
+            height: 100%;
+            background-color: var(--bg-card);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .phone-header {
+            padding: 22px 20px;
+            background-color: var(--bg-nav);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand-logo { font-weight: 800; font-size: 20px; color: #fff; }
+        .brand-logo span { color: var(--accent-gold); }
+
+        .screen-viewport { flex: 1; padding: 20px; overflow-y: auto; }
+        .app-screen { display: none; }
+        .app-screen.active { display: block; animation: slideUp 0.25s ease-out; }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(12px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Interactive App Components */
+        .app-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .app-card:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--accent-gold); }
+        .app-card h4 { font-size: 14px; margin-bottom: 4px; color: #fff; }
+        .app-card p { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+        /* Interactive Vote System */
+        .vote-bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12px; color: var(--text-muted); }
+        .vote-btn { cursor: pointer; transition: color 0.15s; padding: 4px 8px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+        .vote-btn:hover { color: var(--accent-gold); background: rgba(197, 160, 89, 0.1); }
+
+        /* Progress Elements (Tracker) */
+        .progress-container { width: 100%; height: 6px; background: #161f38; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+        .progress-indicator { height: 100%; background: linear-gradient(90deg, #b45309, var(--accent-gold)); border-radius: 3px; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #b45309 0%, var(--accent-gold) 100%);
+            color: #fff; border: none; padding: 12px; width: 100%; border-radius: 10px;
+            font-weight: 700; font-size: 13px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px;
+        }
+
+        /* App Navbar Bottom */
+        .phone-navbar {
+            height: 65px; background-color: var(--bg-nav); border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex; justify-content: space-around; align-items: center;
+        }
+        .menu-tab { color: #475569; font-size: 18px; cursor: pointer; transition: color 0.2s; padding: 15px; }
+        .menu-tab.active { color: var(--accent-gold); }
+
+        /* ==========================================================================
+           3. RIGHT SIDE: PRESENTATION PANEL & CREATOR IDENTITY
+           ========================================================================== */
+        .presentation-panel {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background: linear-gradient(90deg, rgba(5,11,24,1) 60%, rgba(5,11,24,0.4) 100%);
+            z-index: 2;
+        }
+
+        .title-group h1 { font-family: 'Playfair Display', serif; font-size: 54px; line-height: 1.1; }
+        .title-group h1 span { color: var(--accent-gold); }
+        .tag-sub { color: var(--text-muted); font-size: 16px; text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; }
+
+        /* Identity Profile Card (Ilham) */
+        .creator-profile-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px 22px;
+            border-radius: 14px;
+            width: fit-content;
+        }
+        
+        /* Menggunakan data foto asli milik user */
+        .creator-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .creator-details h3 { font-size: 18px; font-weight: 700; color: #fff; }
+        .creator-details p { color: var(--text-muted); font-size: 13px; margin-top: 1px; }
+
+        /* Background Photo Blend */
+        .canvas-bg-photo {
+            position: absolute;
+            right: 0; top: 0; width: 45%; height: 100%;
+            z-index: 1; opacity: 0.3;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+        }
+        .canvas-bg-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    </style>
+</head>
+<body>
+
+    <div class="web-wrapper">
+        
+        <div class="phone-simulator">
+            <div class="phone-header">
+                <div class="brand-logo"><i class="fa-solid fa-scale-balanced"></i> Suara<span>Kita</span></div>
+                <div style="color: var(--text-muted); font-size: 11px;"><i class="fa-solid fa-signal"></i> 2026</div>
+            </div>
+
+            <div class="screen-viewport">
+                
+                <div class="app-screen active" id="view-home">
+                    <p style="color: var(--accent-gold); font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px;">DASHBOARD CIVIC TECH</p>
+                    <h2 style="font-size: 18px; margin-bottom: 20px; font-weight: 700;">Aspirasi Digital Mahasiswa</h2>
+                    
+                    <div class="app-card" style="border-left: 3px solid var(--accent-gold);" onclick="navigateScreen('view-tracker')">
+                        <h4>Policy Tracker Pemira 2026</h4>
+                        <p>Pantau keterbukaan data dan realisasi janji kerja kandidat BEM secara riil.</p>
+                        <div style="margin-top: 12px; color: var(--accent-gold); font-size: 11px; font-weight: 700;">EVALUASI SEKARANG →</div>
+                    </div>
+
+                    <div class="app-card" onclick="navigateScreen('view-townhall')">
+                        <h4><i class="fa-solid fa-bullhorn" style="color: #ef4444; margin-right: 4px;"></i> Urgen: Fasilitas Lab Kampus</h4>
+                        <p>"Usulan perpanjangan operasional rendering tugas Pendidikan Multimedia."</p>
+                        <div class="vote-bar">
+                            <i class="fa-solid fa-arrow-up"></i> <span>245 Dukungan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-screen" id="view-tracker">
+                    <h2 style="font-size: 18px; margin-bottom: 6px; font-weight: 700;"><i class="fa-solid fa-chart-pie" style="color: var(--accent-gold);"></i> Akuntabilitas Kerja</h2>
+                    <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 20px;">Implementasi nilai Pancasila ke-4: Transparansi data meruntuhkan dinding apatisme.</p>
+                    
+                    <div class="app-card">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                            <h4 style="font-weight: 600;">Advokasi Sarana Praktikum</h4>
+                            <span style="color: var(--accent-gold); font-weight: 700;">80%</span>
+                        </div>
+                        <div class="progress-container"><div class="progress-indicator" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="app-card">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                            <h4 style="font-weight: 600;">Keterbukaan Anggaran Internal</h4>
+                            <span style="color: #f97316; font-weight: 700;">55%</span>
+                        </div>
+                        <div class="progress-container"><div class="progress-indicator" style="width: 55%;"></div></div>
+                    </div>
+
+                    <button class="btn-submit" onclick="alert('Aspirasi tersimpan! Sistem validasi mendeteksi identitas SSO valid.')"><i class="fa-solid fa-check"></i> Submit Hasil Evaluasi</button>
+                </div>
+
+                <div class="app-screen" id="view-townhall">
+                    <h2 style="font-size: 18px; margin-bottom: 6px; font-weight: 700;"><i class="fa-solid fa-users-viewfinder" style="color: var(--accent-gold);"></i> Forum Demokrasi</h2>
+                    <p style="color: var(--text-muted); font-size: 11px; margin-bottom: 20px;">Wadah penegakan Hak Pasal 28 UUD 1945 berlandaskan kode etik akademis.</p>
+                    
+                    <div class="app-card">
+                        <h4>Keluhan: Alokasi Lisensi Software</h4>
+                        <p>Keterbatasan akun aset berbayar menghambat proyek pengembangan multimedia mahasiswa tingkat awal.</p>
+                        <div class="vote-bar">
+                            <span class="vote-btn" onclick="addVote(this)"><i class="fa-solid fa-arrow-up"></i> <span class="v-count">142</span> Upvote</span>
+                        </div>
+                    </div>
+
+                    <div class="app-card">
+                        <h4>Petisi: Penguatan Fungsi Satgas</h4>
+                        <p>Dukungan penuh untuk penegakan preventif kekerasan seksual di lingkungan kampus daerah.</p>
+                        <div class="vote-bar">
+                            <span class="vote-btn" onclick="addVote(this)"><i class="fa-solid fa-arrow-up"></i> <span class="v-count">89</span> Upvote</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="phone-navbar">
+                <div class="menu-tab active" id="tab-home" onclick="navigateScreen('view-home')"><i class="fa-solid fa-grip-vertical"></i></div>
+                <div class="menu-tab" id="tab-tracker" onclick="navigateScreen('view-tracker')"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="menu-tab" id="tab-townhall" onclick="navigateScreen('view-townhall')"><i class="fa-solid fa-comments"></i></div>
+            </div>
+        </div>
+
+        <div class="presentation-panel">
+            <div class="title-group">
+                <p class="tag-sub">Inovasi Media Pembelajaran Digital PKn</p>
+                <h1>SUARA<span>KITA</span></h1>
+                <p style="color: #94a3b8; font-size: 15px; margin-top: 15px; max-width: 480px; line-height: 1.6;">
+                    Sebuah purwarupa aplikasi *Civic Technology* yang menggabungkan prinsip demokrasi konstitusional dengan efisiensi rekayasa antarmuka multimedia.
+                </p>
+            </div>
+
+            <div class="creator-profile-card">
+                <img class="creator-img" src="https://lumacdn.com/cdn-cgi/image/format=auto,fit=cover,path/editor-images/20250122/10/4b67f27b-231a-4fca-8646-6086f685959c.jpg" alt="Muhamad Ilham Assidik">
+                <div class="creator-details">
+                    <h3>Muhamad Ilham Assidik</h3>
+                    <p>NIM 2510793 • Prodi Pendidikan Multimedia</p>
+                    <p style="color: var(--accent-gold); font-size: 12px; font-weight: 700; margin-top: 2px;">Universitas Pendidikan Indonesia</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="canvas-bg-photo">
+            <img src="https://lumacdn.com/cdn-cgi/image/format=auto,fit=cover,path/editor-images/20250122/10/4b67f27b-231a-4fca-8646-6086f685959c.jpg" alt="Muhamad Ilham Assidik PDH Himapedia">
+        </div>
+
+    </div>
+
+    <script>
+        function navigateScreen(screenId) {
+            // Sembunyikan semua layar simulator
+            document.querySelectorAll('.app-screen').forEach(scr => scr.classList.remove('active'));
+            // Aktifkan layar tujuan
+            document.getElementById(screenId).classList.add('active');
+            
+            // Perbarui indikator menu navigasi bawah yang aktif
+            document.querySelectorAll('.menu-tab').forEach(tab => tab.classList.remove('active'));
+            if(screenId === 'view-home') document.getElementById('tab-home').classList.add('active');
+            if(screenId === 'view-tracker') document.getElementById('tab-tracker').classList.add('active');
+            if(screenId === 'view-townhall') document.getElementById('tab-townhall').classList.add('active');
+        }
+
+        function addVote(element) {
+            const countSpan = element.querySelector('.v-count');
+            let currentCount = parseInt(countSpan.innerText);
+            countSpan.innerText = currentCount + 1;
+            element.style.color = '#c5a059';
+            element.style.pointerEvents = 'none'; // Hanya bisa klik sekali demi integritas data
+        }
+    </script>
+</body>
+</html>
